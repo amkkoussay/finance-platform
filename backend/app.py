@@ -26,8 +26,18 @@ def create_app(config_object=Config):
                 "(see backend/.env.example for the format)."
             )
 
-    # Enable CORS so the React frontend (different port) can call this API
-    CORS(app)
+    # CORS is restricted to the local frontend origin(s). The previous
+    # unrestricted CORS(app) allowed any website to call this JWT API
+    # from a victim's browser. Override with FRONTEND_ORIGIN (comma-
+    # separated list) when the frontend is deployed elsewhere.
+    frontend_origins = [
+        origin.strip()
+        for origin in os.environ.get(
+            "FRONTEND_ORIGIN", "http://localhost:5173,http://127.0.0.1:5173"
+        ).split(",")
+        if origin.strip()
+    ]
+    CORS(app, origins=frontend_origins)
 
     # Initialize SQLAlchemy database
     db.init_app(app)

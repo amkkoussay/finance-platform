@@ -31,23 +31,23 @@ The platform follows a modern client-server architecture, ensuring scalability a
 
 ### **Dashboard Overview**
 Get a high-level view of your total income, expenses, and current balance.
-![Dashboard](./assets/screenshots/dashboard.webp)
+![Dashboard](./assets/dashboard.webp)
 
 ### **Transaction Management**
 Add, edit, and categorize your transactions with ease. Supports bulk upload via CSV.
-![Transactions](./assets/screenshots/transactions.webp)
+![Transactions](./assets/transactions.webp)
 
 ### **Deep Analytics**
 Visualize your spending habits with category breakdowns and monthly trends.
-![Analytics](./assets/screenshots/analytics.webp)
+![Analytics](./assets/analytics.webp)
 
 ### **Financial Predictions**
 Receive forecasts for next month's spending based on your historical data.
-![Predictions](./assets/screenshots/predictions.webp)
+![Predictions](./assets/predictions.webp)
 
 ### **Secure Authentication**
 JWT-based login and registration system to keep your financial data private.
-![Login](./assets/screenshots/login.webp)
+![Login](./assets/login.webp)
 
 ---
 
@@ -71,15 +71,23 @@ JWT-based login and registration system to keep your financial data private.
    ```bash
    pip install -r requirements.txt
    ```
-4. Initialize the database:
+4. Configure the secret key (required — the app refuses to start without it):
+   ```bash
+   cp .env.example .env
+   # Open .env and set SECRET_KEY to a long random value, e.g.
+   # python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+5. Initialize the database:
    ```bash
    python init_db.py
    ```
-5. Run the server:
+6. Run the server:
    ```bash
    python app.py
    ```
-   The backend will start on `http://localhost:5000`.
+   The backend will start on `http://localhost:5000` (binds 127.0.0.1 by
+   default; set `HOST` / `PORT` to change it, and `FLASK_DEBUG=1` only for
+   local development debugging).
 
 ### **Frontend Setup**
 1. Navigate to the frontend directory:
@@ -121,4 +129,5 @@ Tests cover authentication, transaction logic, analytics generation, and forecas
 ---
 
 ## 📝 License
-This project is open-source and available under the MIT License.
+No license file is currently present in this repository. Contact the
+repository owner before reusing or redistributing this project.
