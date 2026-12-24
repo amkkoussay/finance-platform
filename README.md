@@ -1,6 +1,6 @@
 # 💰 Personal Finance Platform
 
-A comprehensive full-stack personal finance tracking and forecasting application. This platform allows users to manage their income and expenses, visualize their financial health through interactive analytics, and receive spending forecasts from a hand-written linear regression.
+A comprehensive full-stack personal finance tracking and forecasting application. This platform allows users to manage their income and expenses, visualize their financial health through interactive analytics, and receive spending forecasts from a hand-written ridge regression with annual seasonality (linear-trend fallback on short history).
 
 ---
 
@@ -20,7 +20,7 @@ The platform follows a modern client-server architecture, ensuring scalability a
 - **Flask (Python)**: A lightweight and powerful web framework.
 - **SQLAlchemy**: ORM for database management.
 - **JWT (JSON Web Tokens)**: Secure, stateless authentication.
-- **Pure Python Analytics**: Hand-written linear regression for financial forecasting (no heavy dependencies like pandas or scikit-learn).
+- **Pure Python Analytics**: Hand-written ridge regression (trend + annual seasonality, linear-trend fallback under 12 usable months) for financial forecasting (no heavy dependencies like pandas or scikit-learn). Forecast parameters live in `params.json`; model comparison on labelled synthetic data is in `docs/forecast-evaluation.md` (synthetic numbers, not production accuracy, not financial advice).
 
 ### **Database**
 - **SQLite**: A robust, serverless database for efficient data storage.
@@ -67,9 +67,9 @@ JWT-based login and registration system to keep your financial data private.
    python3 -m venv venv
    source venv/bin/activate  # Windows: venv\Scripts\activate
    ```
-3. Install dependencies:
+3. Install dependencies (fully pinned):
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements.lock
    ```
 4. Configure the secret key (required — the app refuses to start without it):
    ```bash
@@ -112,7 +112,13 @@ The project includes a test suite for the backend:
 cd backend
 pytest
 ```
-Tests cover authentication, transaction logic, analytics generation, and forecasting accuracy.
+Tests cover authentication, transaction logic, analytics generation, and the forecast model. CI (`.github/workflows/ci.yml`) runs the backend tests and the synthetic forecast evaluation on Python 3.12/3.13 and builds the frontend on every push and pull request.
+
+### **Docker (backend)**
+```bash
+docker build -t finance-platform-backend .
+docker run -e SECRET_KEY=<long-random> -p 5000:5000 finance-platform-backend
+```
 
 ---
 
@@ -124,7 +130,7 @@ Tests cover authentication, transaction logic, analytics generation, and forecas
 | **Auth** | `/auth/login` | `POST` | Authenticate and receive JWT |
 | **Transactions** | `/transactions` | `GET/POST` | List or create transactions |
 | **Analytics** | `/analytics/summary` | `GET` | Overall financial summary |
-| **Predictions** | `/predictions/monthly-forecast` | `GET` | Hand-written linear-regression spending forecast |
+| **Predictions** | `/predictions/monthly-forecast` | `GET` | Ridge seasonal spending forecast (linear-trend fallback; response names the model) |
 
 ---
 

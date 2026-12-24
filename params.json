@@ -1,0 +1,1 @@
+{"forecast":{"history_months":18,"horizon_months":1,"min_months_for_ridge":12,"min_months_for_trend":3,"ridge_lambda":1.0,"trend_threshold_ratio":0.02}}
