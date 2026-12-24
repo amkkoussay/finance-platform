@@ -76,6 +76,9 @@ def __getattr__(name):
 
 
 if __name__ == "__main__":
+    # Module __getattr__ above only fires for `from app import app`, not
+    # for the bare name inside this module -- build the app explicitly.
+    app = create_app()
     with app.app_context():
         db.create_all()
     # Never run with debug=True on a shared host: the debugger allows

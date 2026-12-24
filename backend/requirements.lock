@@ -1,0 +1,19 @@
+# Fully pinned (direct + transitive), generated from the exact set the
+# test suite was verified against. Regenerate: pip freeze > requirements.lock
+blinker==1.9.0
+click==8.5.1
+Flask-Cors==4.0.0
+Flask-SQLAlchemy==3.1.1
+Flask==3.0.0
+iniconfig==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.4
+pluggy==1.7.0
+PyJWT==2.8.0
+pytest==7.4.3
+python-dotenv==1.0.0
+SQLAlchemy==2.1.10
+typing_extensions==4.16.0
+Werkzeug==3.1.9
